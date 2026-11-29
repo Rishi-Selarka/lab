@@ -1,0 +1,70 @@
+Experiment 1 · Basic Git operations on Ubuntu
+
+Remember: Init → Add → Commit → Push → Fetch → Pull → Branch → Merge → Push.
+
+1. Open Terminal and create the repository
+
+git --version
+cd ~
+mkdir git-operations-demo
+cd git-operations-demo
+git init -b master
+git branch --show-current
+
+2. Set the commit author
+
+git config user.name "Your Name"
+git config user.email "you@example.com"
+git config user.name
+git config user.email
+
+3. Create, stage, and commit the file
+
+echo "Hello Git World!" > hello.txt
+cat hello.txt
+git add hello.txt
+git commit -m "Initial commit: Added hello.txt"
+
+4. Create the GitHub repository and push
+
+git remote add origin https://github.com/YOUR_USERNAME/git-operations-demo.git
+git remote -v
+git push -u origin master
+
+5. Edit on GitHub and demonstrate fetch
+In GitHub, open hello.txt on master. Click the pencil icon, add this as the second line, and commit directly to master with the message Edit hello.txt on GitHub.
+
+git fetch origin
+cat hello.txt
+
+6. Pull the GitHub edit into Ubuntu
+
+git pull origin master
+cat hello.txt
+
+7. Create a feature branch and commit on it
+
+git checkout -b feature-update
+git branch --show-current
+echo "This line is from feature branch." >> hello.txt
+git add hello.txt
+git commit -m "Updated hello.txt in feature branch"
+cat hello.txt
+
+8. Switch to master, merge, and push
+
+git checkout master
+cat hello.txt
+
+git merge feature-update
+cat hello.txt
+git push origin master
+git status
+
+9. cloning
+
+cd ..
+git clone -b master https://github.com/YOUR_USERNAME/git-operations-demo.git git-operations-clone
+cd git-operations-clone
+cat hello.txt
+git log --oneline

@@ -1,0 +1,117 @@
+Experiment 2 · Spring Boot Hello World with Maven
+
+Remember: Check Java → Generate project → Edit POM → Write Java → Build → Run → Open /hello.
+
+1. Check Java and Maven
+Open Terminal with Ctrl+Alt+T and type:
+java -version
+javac -version
+mvn -version
+
+sudo apt update
+sudo apt install openjdk-17-jdk maven curl
+
+2. Generate the helloworld project
+
+Type this from a parent folder. Keep each \ at the end of its line when pasting the Maven command.
+
+mkdir -p ~/devops-lab
+cd ~/devops-lab
+
+mvn archetype:generate \
+  -DgroupId=com.example \
+  -DartifactId=helloworld \
+  -Dversion=1.0-SNAPSHOT \
+  -Dpackage=com.example \
+  -DarchetypeGroupId=org.apache.maven.archetypes \
+  -DarchetypeArtifactId=maven-archetype-quickstart \
+  -DarchetypeVersion=1.5 \
+  -DinteractiveMode=false
+
+cd helloworld
+ls
+find src -type f | sort
+
+3. Replace pom.xml
+nano pom.xml
+
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-parent</artifactId>
+    <version>3.0.0</version>
+    <relativePath/>
+  </parent>
+
+  <groupId>com.example</groupId>
+  <artifactId>helloworld</artifactId>
+  <version>1.0-SNAPSHOT</version>
+  <packaging>jar</packaging>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-web</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-maven-plugin</artifactId>
+      </plugin>
+    </plugins>
+  </build>
+</project>
+
+Save with Ctrl+O → Enter, then exit with Ctrl+X. Check the saved file:
+cat pom.xml
+
+4. Write HelloworldApplication.java
+From the same helloworld folder, type:
+mkdir -p src/main/java/com/example/helloworld
+nano src/main/java/com/example/helloworld/HelloworldApplication.java
+
+package com.example.helloworld;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@SpringBootApplication
+public class HelloworldApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(HelloworldApplication.class, args);
+    }
+
+    @RestController
+    public static class HelloWorldController {
+        @GetMapping("/hello")
+        public String hello() {
+            return "Hello World!";
+        }
+    }
+}
+
+ls src/main/java/com/example/helloworld
+
+5. Build the project
+
+ls pom.xml
+mvn clean install
+
+6. Start Spring Boot
+mvn spring-boot:run
+
+7. Open /hello and show the output
+Open http://localhost:8080/hello in the Ubuntu browser. Or open a second terminal and type:
+curl -i http://localhost:8080/hello
